@@ -1,0 +1,10 @@
+{% extends "diary/base.html" %} {% block content %}
+<h2>Register</h2>
+<form method="post">
+  {% csrf_token %}
+  <p>Username: <input name="username" required /></p>
+  <p>Password: <input name="password" type="password" required /></p>
+  <button>Register</button>
+</form>
+<p><a href="{% url 'login' %}">Log in instead</a></p>
+{% endblock %}

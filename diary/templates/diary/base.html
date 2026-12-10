@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>COVERT DIARY</h1>
+    {% if user.is_authenticated %}
+    <p>
+      Logged in as {{ user.username }} |
+      <a href="{% url 'home' %}">My entries</a> |
+      <a href="{% url 'search' %}">Search</a>
+    </p>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}<button>Log out</button>
+    </form>
+    {% endif %} {% for message in messages %}
+    <p><b>{{ message }}</b></p>
+    {% endfor %}
+    <hr />
+    {% block content %}{% endblock %}
+  </body>
+</html>

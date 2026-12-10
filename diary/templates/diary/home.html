@@ -1,0 +1,20 @@
+{% extends "diary/base.html" %} {% block content %}
+<h2>New entry</h2>
+<form method="post">
+  {% csrf_token %}
+  <p>Title: <input name="title" required /></p>
+  <p><textarea name="content" rows="4" cols="50" required></textarea></p>
+  <button>Save</button>
+</form>
+<h2>My entries</h2>
+<ul>
+  {% for e in entries %}
+  <li>
+    <a href="{% url 'entry' e.id %}">{{ e.title }}</a> ({{
+    e.created|date:"Y-m-d" }})
+  </li>
+  {% empty %}
+  <li>No entries yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

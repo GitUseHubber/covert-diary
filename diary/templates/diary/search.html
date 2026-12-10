@@ -1,0 +1,12 @@
+{% extends "diary/base.html" %} {% block content %}
+<h2>Search my entries</h2>
+<form method="get">
+  <input name="q" value="{{ query }}" />
+  <button>Search</button>
+</form>
+<ul>
+  {% for id, title, content in results %}
+  <li><b>{{ title }}</b>: {{ content }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}
