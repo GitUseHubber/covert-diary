@@ -123,6 +123,11 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
+# FLAW 2: md5 is way too fast for passwords, leaked hashes can be insecure
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+# fix: use pbkdf2 (it is already in django). md5 kept last only so old users still log in once and get rehashed
+# PASSWORD_HASHERS = ["django.contrib.auth.hashers.PBKDF2PasswordHasher", "django.contrib.auth.hashers.MD5PasswordHasher"]
+
 LOGIN_URL = "login"
 
 LOGGING = {
